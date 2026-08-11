@@ -1,0 +1,191 @@
+[
+  {
+    "page": "tool/lazernyy-uroven-20-m-yoko/index.html",
+    "category": "tool",
+    "readiness": 76.9,
+    "gaps": [
+      "B6 плотность фактов /1000 знаков: 12 числовых характеристик; статистика даёт +30,6%",
+      "B7 ссылки на нормативы/паспорт: 1 упоминаний; цитаты дают +40,9%",
+      "B9 читаемость (fluency): нагрузка 46.4, предложение 16.0 слов; +28%",
+      "B10 единицы и кратность (м³↔поддон↔шт): единицы=True, пересчёт=False",
+      "B11 расчётный инструмент: калькулятор на странице/в категории"
+    ]
+  },
+  {
+    "page": "foam/germetik-silikonovyy-sanitarnyy-280/index.html",
+    "category": "foam",
+    "readiness": 82.7,
+    "gaps": [
+      "B7 ссылки на нормативы/паспорт: 1 упоминаний; цитаты дают +40,9%",
+      "B9 читаемость (fluency): нагрузка 47.2, предложение 15.7 слов; +28%",
+      "B10 единицы и кратность (м³↔поддон↔шт): единицы=True, пересчёт=False",
+      "B11 расчётный инструмент: калькулятор на странице/в категории"
+    ]
+  },
+  {
+    "page": "foam/pena-montazhnaya-professionalnaya-750/index.html",
+    "category": "foam",
+    "readiness": 82.7,
+    "gaps": [
+      "B6 плотность фактов /1000 знаков: 18 числовых характеристик; статистика даёт +30,6%",
+      "B9 читаемость (fluency): нагрузка 53.8, предложение 19.7 слов; +28%",
+      "B10 единицы и кратность (м³↔поддон↔шт): единицы=True, пересчёт=False",
+      "B11 расчётный инструмент: калькулятор на странице/в категории"
+    ]
+  },
+  {
+    "page": "tool/ruletka-5-m-yoko/index.html",
+    "category": "tool",
+    "readiness": 82.7,
+    "gaps": [
+      "B6 плотность фактов /1000 знаков: 4 числовых характеристик; статистика даёт +30,6%",
+      "B9 читаемость (fluency): нагрузка 46.0, предложение 13.9 слов; +28%",
+      "B10 единицы и кратность (м³↔поддон↔шт): единицы=True, пересчёт=False",
+      "B11 расчётный инструмент: калькулятор на странице/в категории"
+    ]
+  },
+  {
+    "page": "tool/shpatel-nerzhaveyushchiy-350-mm-yoko/index.html",
+    "category": "tool",
+    "readiness": 82.7,
+    "gaps": [
+      "B7 ссылки на нормативы/паспорт: 1 упоминаний; цитаты дают +40,9%",
+      "B9 читаемость (fluency): нагрузка 48.6, предложение 16.6 слов; +28%",
+      "B10 единицы и кратность (м³↔поддон↔шт): единицы=True, пересчёт=False",
+      "B11 расчётный инструмент: калькулятор на странице/в категории"
+    ]
+  },
+  {
+    "page": "paint/marta-gruntovka-glubokogo-proniknoveniya-10l/index.html",
+    "category": "paint",
+    "readiness": 86.5,
+    "gaps": [
+      "B7 ссылки на нормативы/паспорт: 1 упоминаний; цитаты дают +40,9%",
+      "B10 единицы и кратность (м³↔поддон↔шт): единицы=True, пересчёт=False",
+      "B11 расчётный инструмент: калькулятор на странице/в категории"
+    ]
+  },
+  {
+    "page": "tool/shpatel-zubchatyy-8x8-mm-yoko/index.html",
+    "category": "tool",
+    "readiness": 86.5,
+    "gaps": [
+      "B7 ссылки на нормативы/паспорт: 1 упоминаний; цитаты дают +40,9%",
+      "B9 читаемость (fluency): нагрузка 41.5, предложение 16.3 слов; +28%",
+      "B11 расчётный инструмент: калькулятор на странице/в категории"
+    ]
+  },
+  {
+    "page": "cement/cement-m500-d0-cem-i-42-5n-50kg/index.html",
+    "category": "cement",
+    "readiness": 88.5,
+    "gaps": [
+      "B9 читаемость (fluency): нагрузка 47.0, предложение 20.1 слов; +28%",
+      "B10 единицы и кратность (м³↔поддон↔шт): единицы=True, пересчёт=False",
+      "B11 расчётный инструмент: калькулятор на странице/в категории"
+    ]
+  },
+  {
+    "page": "foam/pena-montazhnaya-zimnyaya-750/index.html",
+    "category": "foam",
+    "readiness": 88.5,
+    "gaps": [
+      "B9 читаемость (fluency): нагрузка 54.0, предложение 20.6 слов; +28%",
+      "B10 единицы и кратность (м³↔поддон↔шт): единицы=True, пересчёт=False",
+      "B11 расчётный инструмент: калькулятор на странице/в категории"
+    ]
+  },
+  {
+    "page": "cement/peskobeton-m300-40kg/index.html",
+    "category": "cement",
+    "readiness": 92.3,
+    "gaps": [
+      "B9 читаемость (fluency): нагрузка 43.0, предложение 20.2 слов; +28%",
+      "B11 расчётный инструмент: калькулятор на странице/в категории"
+    ]
+  },
+  {
+    "page": "paint/marta-grunt-emal-3v1-po-rzhavchine-3kg/index.html",
+    "category": "paint",
+    "readiness": 92.3,
+    "gaps": [
+      "B10 единицы и кратность (м³↔поддон↔шт): единицы=True, пересчёт=False",
+      "B11 расчётный инструмент: калькулятор на странице/в категории"
+    ]
+  },
+  {
+    "page": "paint/marta-kraska-fasadnaya-akrilovaya-14kg/index.html",
+    "category": "paint",
+    "readiness": 92.3,
+    "gaps": [
+      "B10 единицы и кратность (м³↔поддон↔шт): единицы=True, пересчёт=False",
+      "B11 расчётный инструмент: калькулятор на странице/в категории"
+    ]
+  },
+  {
+    "page": "paint/marta-kraska-po-metallu-2-4kg/index.html",
+    "category": "paint",
+    "readiness": 92.3,
+    "gaps": [
+      "B10 единицы и кратность (м³↔поддон↔шт): единицы=True, пересчёт=False",
+      "B11 расчётный инструмент: калькулятор на странице/в категории"
+    ]
+  },
+  {
+    "page": "tool/uroven-stroitelnyy-1000-mm-yoko/index.html",
+    "category": "tool",
+    "readiness": 92.3,
+    "gaps": [
+      "B10 единицы и кратность (м³↔поддон↔шт): единицы=True, пересчёт=False",
+      "B11 расчётный инструмент: калькулятор на странице/в категории"
+    ]
+  },
+  {
+    "page": "cement/nalivnoy-pol-25kg/index.html",
+    "category": "cement",
+    "readiness": 96.2,
+    "gaps": [
+      "B11 расчётный инструмент: калькулятор на странице/в категории"
+    ]
+  },
+  {
+    "page": "cement/shtukaturka-gipsovaya-30kg/index.html",
+    "category": "cement",
+    "readiness": 96.2,
+    "gaps": [
+      "B11 расчётный инструмент: калькулятор на странице/в категории"
+    ]
+  },
+  {
+    "page": "cement/styazhka-cementnaya-25kg/index.html",
+    "category": "cement",
+    "readiness": 96.2,
+    "gaps": [
+      "B11 расчётный инструмент: калькулятор на странице/в категории"
+    ]
+  },
+  {
+    "page": "gazoblok/gazoblok-yunker-d400-625x250x200/index.html",
+    "category": "gazoblok",
+    "readiness": 100.0,
+    "gaps": []
+  },
+  {
+    "page": "gazoblok/gazoblok-yunker-d500-625x250x100/index.html",
+    "category": "gazoblok",
+    "readiness": 100.0,
+    "gaps": []
+  },
+  {
+    "page": "gazoblok/gazoblok-yunker-d500-625x250x300-paz-greben/index.html",
+    "category": "gazoblok",
+    "readiness": 100.0,
+    "gaps": []
+  },
+  {
+    "page": "gazoblok/u-blok-yunker-500x250x300/index.html",
+    "category": "gazoblok",
+    "readiness": 100.0,
+    "gaps": []
+  }
+]

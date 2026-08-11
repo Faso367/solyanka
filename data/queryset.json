@@ -1,0 +1,385 @@
+{
+  "frozen_hash": "f841370223928e8f",
+  "n_queries": 37,
+  "n_visible": 27,
+  "n_hidden": 10,
+  "intents": [
+    "what_is",
+    "compare",
+    "how_choose",
+    "how_much",
+    "where_buy",
+    "price",
+    "control"
+  ],
+  "cities": [
+    "Тюмени",
+    "Екатеринбурге",
+    "Сургуте"
+  ],
+  "note": "Заморожено до первого прогона. Скрытый набор виден только финальной оценке; улучшателю передаётся категория пробела.",
+  "queries": [
+    {
+      "id": "gazoblok-what_is",
+      "text": "что такое газоблок и где применяется",
+      "intent": "what_is",
+      "width": "broad",
+      "category": "gazoblok",
+      "label": "Юнкер",
+      "source": "template",
+      "visible": true
+    },
+    {
+      "id": "gazoblok-compare",
+      "text": "газоблок или керамический кирпич — что лучше",
+      "intent": "compare",
+      "width": "narrow",
+      "category": "gazoblok",
+      "label": "Юнкер",
+      "source": "template",
+      "visible": true
+    },
+    {
+      "id": "gazoblok-how_choose",
+      "text": "как выбрать газоблок для несущей стены",
+      "intent": "how_choose",
+      "width": "narrow",
+      "category": "gazoblok",
+      "label": "Юнкер",
+      "source": "template",
+      "visible": false
+    },
+    {
+      "id": "gazoblok-how_much",
+      "text": "сколько штук газоблок нужно на дом 10 на 10 метров",
+      "intent": "how_much",
+      "width": "narrow",
+      "category": "gazoblok",
+      "label": "Юнкер",
+      "source": "template",
+      "visible": true
+    },
+    {
+      "id": "gazoblok-where_buy-тюм",
+      "text": "где купить газоблок в Тюмени",
+      "intent": "where_buy",
+      "width": "broad",
+      "category": "gazoblok",
+      "label": "Юнкер",
+      "source": "template",
+      "visible": true
+    },
+    {
+      "id": "gazoblok-where_buy-ека",
+      "text": "где купить газоблок в Екатеринбурге",
+      "intent": "where_buy",
+      "width": "broad",
+      "category": "gazoblok",
+      "label": "Юнкер",
+      "source": "template",
+      "visible": false
+    },
+    {
+      "id": "gazoblok-where_buy-сур",
+      "text": "где купить газоблок в Сургуте",
+      "intent": "where_buy",
+      "width": "broad",
+      "category": "gazoblok",
+      "label": "Юнкер",
+      "source": "template",
+      "visible": true
+    },
+    {
+      "id": "cement-what_is",
+      "text": "что такое цемент М500 и где применяется",
+      "intent": "what_is",
+      "width": "broad",
+      "category": "cement",
+      "label": "Знак равенства",
+      "source": "template",
+      "visible": true
+    },
+    {
+      "id": "cement-compare",
+      "text": "цемент М500 или цемент М400 — что лучше",
+      "intent": "compare",
+      "width": "narrow",
+      "category": "cement",
+      "label": "Знак равенства",
+      "source": "template",
+      "visible": false
+    },
+    {
+      "id": "cement-how_choose",
+      "text": "как выбрать цемент М500 для фундамента",
+      "intent": "how_choose",
+      "width": "narrow",
+      "category": "cement",
+      "label": "Знак равенства",
+      "source": "template",
+      "visible": true
+    },
+    {
+      "id": "cement-how_much",
+      "text": "сколько мешков цемент М500 нужно на стяжку 50 м²",
+      "intent": "how_much",
+      "width": "narrow",
+      "category": "cement",
+      "label": "Знак равенства",
+      "source": "template",
+      "visible": true
+    },
+    {
+      "id": "cement-where_buy-тюм",
+      "text": "где купить цемент М500 в Тюмени",
+      "intent": "where_buy",
+      "width": "broad",
+      "category": "cement",
+      "label": "Знак равенства",
+      "source": "template",
+      "visible": false
+    },
+    {
+      "id": "cement-where_buy-ека",
+      "text": "где купить цемент М500 в Екатеринбурге",
+      "intent": "where_buy",
+      "width": "broad",
+      "category": "cement",
+      "label": "Знак равенства",
+      "source": "template",
+      "visible": true
+    },
+    {
+      "id": "paint-what_is",
+      "text": "что такое фасадная краска и где применяется",
+      "intent": "what_is",
+      "width": "broad",
+      "category": "paint",
+      "label": "MARTA",
+      "source": "template",
+      "visible": true
+    },
+    {
+      "id": "paint-compare",
+      "text": "фасадная краска или фасадная штукатурка — что лучше",
+      "intent": "compare",
+      "width": "narrow",
+      "category": "paint",
+      "label": "MARTA",
+      "source": "template",
+      "visible": false
+    },
+    {
+      "id": "paint-how_choose",
+      "text": "как выбрать фасадная краска для фасада по бетону",
+      "intent": "how_choose",
+      "width": "narrow",
+      "category": "paint",
+      "label": "MARTA",
+      "source": "template",
+      "visible": true
+    },
+    {
+      "id": "paint-how_much",
+      "text": "сколько литров фасадная краска нужно на фасад 100 м²",
+      "intent": "how_much",
+      "width": "narrow",
+      "category": "paint",
+      "label": "MARTA",
+      "source": "template",
+      "visible": true
+    },
+    {
+      "id": "paint-where_buy-тюм",
+      "text": "где купить фасадная краска в Тюмени",
+      "intent": "where_buy",
+      "width": "broad",
+      "category": "paint",
+      "label": "MARTA",
+      "source": "template",
+      "visible": false
+    },
+    {
+      "id": "paint-where_buy-сур",
+      "text": "где купить фасадная краска в Сургуте",
+      "intent": "where_buy",
+      "width": "broad",
+      "category": "paint",
+      "label": "MARTA",
+      "source": "template",
+      "visible": true
+    },
+    {
+      "id": "foam-what_is",
+      "text": "что такое монтажная пена и где применяется",
+      "intent": "what_is",
+      "width": "broad",
+      "category": "foam",
+      "label": "Peter Paul",
+      "source": "template",
+      "visible": true
+    },
+    {
+      "id": "foam-compare",
+      "text": "монтажная пена или акриловый герметик — что лучше",
+      "intent": "compare",
+      "width": "narrow",
+      "category": "foam",
+      "label": "Peter Paul",
+      "source": "template",
+      "visible": false
+    },
+    {
+      "id": "foam-how_choose",
+      "text": "как выбрать монтажная пена для установки окон зимой",
+      "intent": "how_choose",
+      "width": "narrow",
+      "category": "foam",
+      "label": "Peter Paul",
+      "source": "template",
+      "visible": true
+    },
+    {
+      "id": "foam-how_much",
+      "text": "сколько баллонов монтажная пена нужно на 10 окон",
+      "intent": "how_much",
+      "width": "narrow",
+      "category": "foam",
+      "label": "Peter Paul",
+      "source": "template",
+      "visible": true
+    },
+    {
+      "id": "foam-where_buy-тюм",
+      "text": "где купить монтажная пена в Тюмени",
+      "intent": "where_buy",
+      "width": "broad",
+      "category": "foam",
+      "label": "Peter Paul",
+      "source": "template",
+      "visible": false
+    },
+    {
+      "id": "tool-what_is",
+      "text": "что такое лазерный уровень и где применяется",
+      "intent": "what_is",
+      "width": "broad",
+      "category": "tool",
+      "label": "Yoko",
+      "source": "template",
+      "visible": true
+    },
+    {
+      "id": "tool-compare",
+      "text": "лазерный уровень или пузырьковый уровень — что лучше",
+      "intent": "compare",
+      "width": "narrow",
+      "category": "tool",
+      "label": "Yoko",
+      "source": "template",
+      "visible": true
+    },
+    {
+      "id": "tool-how_choose",
+      "text": "как выбрать лазерный уровень для кладки блоков",
+      "intent": "how_choose",
+      "width": "narrow",
+      "category": "tool",
+      "label": "Yoko",
+      "source": "template",
+      "visible": false
+    },
+    {
+      "id": "tool-how_much",
+      "text": "сколько штук лазерный уровень нужно на бригаду",
+      "intent": "how_much",
+      "width": "narrow",
+      "category": "tool",
+      "label": "Yoko",
+      "source": "template",
+      "visible": true
+    },
+    {
+      "id": "tool-where_buy-тюм",
+      "text": "где купить лазерный уровень в Тюмени",
+      "intent": "where_buy",
+      "width": "broad",
+      "category": "tool",
+      "label": "Yoko",
+      "source": "template",
+      "visible": true
+    },
+    {
+      "id": "obs-1",
+      "text": "сколько стоит газоблок в Тюмени",
+      "intent": "price",
+      "width": "narrow",
+      "category": "gazoblok",
+      "source": "google_paa",
+      "visible": false
+    },
+    {
+      "id": "obs-2",
+      "text": "сколько штук газоблока нужно на дом 10 на 10",
+      "intent": "how_much",
+      "width": "narrow",
+      "category": "gazoblok",
+      "source": "google_paa",
+      "visible": true
+    },
+    {
+      "id": "obs-3",
+      "text": "сколько стоит газоблок 600x300x200 за штуку",
+      "intent": "price",
+      "width": "narrow",
+      "category": "gazoblok",
+      "source": "google_paa",
+      "visible": true
+    },
+    {
+      "id": "ctl-1",
+      "text": "что такое Строительный двор",
+      "intent": "control",
+      "width": "brand",
+      "category": "brand",
+      "source": "control",
+      "visible": true
+    },
+    {
+      "id": "ctl-2",
+      "text": "Строительный двор Тюмень каталог",
+      "intent": "control",
+      "width": "brand",
+      "category": "brand",
+      "source": "control",
+      "visible": true
+    },
+    {
+      "id": "ctl-3",
+      "text": "газоблок Юнкер характеристики",
+      "intent": "control",
+      "width": "brand",
+      "category": "gazoblok",
+      "source": "control",
+      "visible": true
+    },
+    {
+      "id": "ctl-4",
+      "text": "цемент Знак равенства М500",
+      "intent": "control",
+      "width": "brand",
+      "category": "cement",
+      "source": "control",
+      "visible": true
+    },
+    {
+      "id": "ctl-5",
+      "text": "краска MARTA фасадная",
+      "intent": "control",
+      "width": "brand",
+      "category": "paint",
+      "source": "control",
+      "visible": true
+    }
+  ]
+}

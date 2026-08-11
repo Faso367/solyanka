@@ -1,0 +1,210 @@
+{
+  "source": "sources.xlsx",
+  "period": "2026-07",
+  "reported_total_visits": 495206,
+  "reported_total_visitors": 220715,
+  "computed_total_visits": 826539,
+  "unique_queries": 99999,
+  "power_law": {
+    "top_for_20pct": 185,
+    "top_for_50pct": 2196,
+    "top_for_80pct": 20155
+  },
+  "top_queries": [
+    {
+      "q": "цемент",
+      "visits": 6709
+    },
+    {
+      "q": "труба профильная",
+      "visits": 4205
+    },
+    {
+      "q": "фанера",
+      "visits": 3878
+    },
+    {
+      "q": "профнастил",
+      "visits": 3528
+    },
+    {
+      "q": "плитка тротуарная",
+      "visits": 2358
+    },
+    {
+      "q": "гипсокартон",
+      "visits": 2214
+    },
+    {
+      "q": "пена монтажная",
+      "visits": 2207
+    },
+    {
+      "q": "грунтовка",
+      "visits": 1994
+    },
+    {
+      "q": "гидроизоляция",
+      "visits": 1775
+    },
+    {
+      "q": "наливной пол",
+      "visits": 1705
+    },
+    {
+      "q": "уголок металлический",
+      "visits": 1697
+    },
+    {
+      "q": "кирпич",
+      "visits": 1616
+    },
+    {
+      "q": "геотекстиль",
+      "visits": 1615
+    },
+    {
+      "q": "канистра",
+      "visits": 1614
+    },
+    {
+      "q": "сетка кладочная",
+      "visits": 1601
+    },
+    {
+      "q": "труба канализационная 110",
+      "visits": 1595
+    },
+    {
+      "q": "песок",
+      "visits": 1553
+    },
+    {
+      "q": "брусок",
+      "visits": 1482
+    },
+    {
+      "q": "доска",
+      "visits": 1470
+    },
+    {
+      "q": "клей плиточный",
+      "visits": 1418
+    },
+    {
+      "q": "осб",
+      "visits": 1409
+    },
+    {
+      "q": "канистра для бензина",
+      "visits": 1367
+    },
+    {
+      "q": "доска обрезная",
+      "visits": 1345
+    },
+    {
+      "q": "линолеум",
+      "visits": 1324
+    },
+    {
+      "q": "утеплитель",
+      "visits": 1318
+    },
+    {
+      "q": "брус",
+      "visits": 1296
+    },
+    {
+      "q": "саморез по дереву",
+      "visits": 1291
+    },
+    {
+      "q": "профиль для гипсокартона",
+      "visits": 1248
+    },
+    {
+      "q": "керамзит",
+      "visits": 1245
+    },
+    {
+      "q": "рубероид",
+      "visits": 1228
+    }
+  ],
+  "brand_demand": {
+    "Церезит": {
+      "own": false,
+      "visits": 7090,
+      "queries": 1103
+    },
+    "Кнауф": {
+      "own": false,
+      "visits": 4949,
+      "queries": 890
+    },
+    "MARTA": {
+      "own": true,
+      "visits": 1305,
+      "queries": 336
+    },
+    "Поревит": {
+      "own": false,
+      "visits": 604,
+      "queries": 58
+    },
+    "Юнкер": {
+      "own": true,
+      "visits": 322,
+      "queries": 47
+    },
+    "Знак равенства": {
+      "own": true,
+      "visits": 215,
+      "queries": 50
+    },
+    "Peter Paul": {
+      "own": true,
+      "visits": 68,
+      "queries": 22
+    },
+    "Yoko": {
+      "own": true,
+      "visits": 297,
+      "queries": 136
+    }
+  },
+  "category_demand": {
+    "Газобетонные блоки": {
+      "label_brand": "Юнкер",
+      "visits": 3327,
+      "queries": 269,
+      "own_label_awareness_pct": 9.68
+    },
+    "Цемент и сухие смеси": {
+      "label_brand": "Знак равенства",
+      "visits": 38974,
+      "queries": 2311,
+      "own_label_awareness_pct": 0.55
+    },
+    "Краски и ЛКМ": {
+      "label_brand": "MARTA",
+      "visits": 32122,
+      "queries": 3579,
+      "own_label_awareness_pct": 4.06
+    },
+    "Пена и герметики": {
+      "label_brand": "Peter Paul",
+      "visits": 14888,
+      "queries": 1178,
+      "own_label_awareness_pct": 0.46
+    },
+    "Инструмент": {
+      "label_brand": "Yoko",
+      "visits": 17126,
+      "queries": 1373,
+      "own_label_awareness_pct": 1.73
+    }
+  },
+  "sum_category_visits": 106437
+}

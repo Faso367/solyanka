@@ -1,0 +1,21 @@
+# secrets & keys — никогда не коммитить
+.env
+*.pem
+*.key
+id_rsa*
+ssh-key-*
+*.ppk
+
+# внутренние выгрузки СД
+*.xlsx
+sources.xlsx
+
+# генерируемое
+__pycache__/
+*.pyc
+runs/*/
+runs/*.html
+site/dist/
+.venv/
+pylibs/
+.DS_Store
