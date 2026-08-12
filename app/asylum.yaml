@@ -1,0 +1,14 @@
+environment:
+  PUB_CACHE: $ASYLUM_ROOT/.pub-cache
+  PATH: $ASYLUM_ROOT/.pub-cache/bin:$ASYLUM_ROOT/.fvm/flutter_sdk/bin:$PATH
+  SDVOR_APP_DYNAFEAT_API_KEY: root
+
+aliases:
+  bs: "melos bs"
+  clean: "melos clean"
+  clean-bs: "melos clean && melos bs"
+  build-runner: "melos run build-runner"
+  go-router: "melos run go-router"
+  l10n: "melos run l10n"
+  install: "melos run install-tools"
+  run-on-karbunkul: "flutter run --release --flavor=dev -d 00008140-0016205402C0801C"

@@ -1,0 +1,9 @@
+
+# FVM Version Cache
+.fvm/
+.idea
+.dart_tool
+build
+.pub-cache
+.metadata
+.flutter-plugins-dependencies
