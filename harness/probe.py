@@ -58,6 +58,81 @@ class Adapter:
         raise NotImplementedError
 
 
+def parse_jsonish(raw: str) -> List[dict]:
+    """Parse a body that may be a single JSON object OR a stream of JSON objects.
+
+    GenSearch v2 gen/search streams its answer as several JSON objects (ndjson,
+    sometimes just concatenated). `json.load` on that raises and, previously,
+    left text empty -> a false 0% share of voice. This accepts both: one object,
+    newline-delimited objects, or back-to-back objects (via raw_decode)."""
+    raw = (raw or "").strip()
+    if not raw:
+        return []
+    try:
+        v = json.loads(raw)
+        return v if isinstance(v, list) else [v]
+    except json.JSONDecodeError:
+        pass
+    objs: List[dict] = []
+    dec = json.JSONDecoder()
+    i, n = 0, len(raw)
+    while i < n:
+        while i < n and raw[i] in " \r\n\t":
+            i += 1
+        if i >= n:
+            break
+        try:
+            obj, end = dec.raw_decode(raw, i)
+            objs.append(obj)
+            i = end
+        except json.JSONDecodeError:
+            nl = raw.find("\n", i)
+            if nl == -1:
+                break
+            i = nl + 1
+    return objs
+
+
+def extract_gensearch(objs: List[dict]):
+    """From the parsed GenSearch objects, pull (answer_text, used_source_urls).
+
+    Robust to a `result` wrapper, to content living in `message.content` or as a
+    list of parts, and to streamed snapshots (the fullest content wins). Only
+    citations without `used == False` are kept — the `used` flag marks the ones
+    that actually grounded the answer."""
+    text = ""
+    sources: List[str] = []
+    seen = set()
+    for o in objs:
+        node = o.get("result", o) if isinstance(o, dict) else {}
+        if not isinstance(node, dict):
+            node = o if isinstance(o, dict) else {}
+        msg = node.get("message") or {}
+        content = ""
+        if isinstance(msg, dict):
+            content = msg.get("content") or msg.get("text") or ""
+        elif isinstance(msg, str):
+            content = msg
+        if not content:
+            content = node.get("content") or ""
+        if isinstance(content, list):
+            content = " ".join(
+                (c.get("text", "") if isinstance(c, dict) else str(c))
+                for c in content)
+        if content and len(content) > len(text):
+            text = content
+        for s in (node.get("sources") or []):
+            if not isinstance(s, dict):
+                continue
+            if s.get("used") is False:
+                continue
+            url = s.get("url") or s.get("link") or ""
+            if url and url not in seen:
+                seen.add(url)
+                sources.append(url)
+    return text, sources
+
+
 class GenSearchAdapter(Adapter):
     """Yandex Search API v2 GenSearch — the only RU API with web-grounded answers
     and machine-readable citations carrying a `used` flag. Limits: 1 req/s,
@@ -78,20 +153,17 @@ class GenSearchAdapter(Adapter):
             headers={"Authorization": f"Api-Key {config.YANDEX_API_KEY}",
                      "Content-Type": "application/json"})
         try:
-            with urllib.request.urlopen(req, timeout=40) as resp:
-                data = json.load(resp)
+            with urllib.request.urlopen(req, timeout=60) as resp:
+                raw = resp.read().decode("utf-8", "replace")
         except urllib.error.URLError as e:
             return ProbeResult(self.engine, query, run, cfg,
                                provenance=PROV_API, error=str(e))
-        text = data.get("message", {}).get("content", "") if isinstance(data, dict) else ""
-        # Only citations with used=True actually grounded the answer.
-        sources = []
-        for s in (data.get("sources") or []):
-            if s.get("used"):
-                sources.append(s.get("url", ""))
+        objs = parse_jsonish(raw)
+        text, sources = extract_gensearch(objs)
+        err = None if text else "пустой текст ответа (проверь формат raw)"
         return ProbeResult(self.engine, query, run, cfg, text=text,
-                           sources=[s for s in sources if s],
-                           provenance=PROV_API, raw=data)
+                           sources=sources, provenance=PROV_API, error=err,
+                           raw={"n_objs": len(objs), "raw_head": raw[:2000]})
 
 
 class FixtureAdapter(Adapter):
