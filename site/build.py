@@ -28,14 +28,38 @@ _DATA = os.path.join(_ROOT, "data")
 BASE_URL = os.environ.get("STROEVIK_BASE_URL", "https://stroyzavod.com").rstrip("/")
 SITE_NAME = "Строевик"
 
-AI_CRAWLERS = [
-    "OAI-SearchBot", "ChatGPT-User", "GPTBot",
-    "ClaudeBot", "Claude-SearchBot", "anthropic-ai",
-    "PerplexityBot", "Perplexity-User",
-    "Googlebot", "Google-Extended",
-    "YandexBot", "YandexAdditional",
-    "Bingbot", "Amazonbot", "Applebot", "Applebot-Extended",
-    "meta-externalagent", "FacebookBot", "DuckDuckBot",
+# Краулеры разделены по назначению, а не по вендору. С конца 2024 каждый движок
+# развёл обход на два бота, и это разные решения с разной ценой:
+#   поисковый  — приносит цитирования и живых покупателей, закрыть = выпасть из выдачи;
+#   обучающий  — попадает в веса следующей модели, закрыть = ноль потерь трафика.
+# Ловушка в именах: ClaudeBot — ОБУЧАЮЩИЙ, поисковый называется Claude-SearchBot.
+# Блокировка одного не блокирует другого, они независимы.
+AI_SEARCH_CRAWLERS = [
+    "OAI-SearchBot",        # индекс поиска ChatGPT
+    "ChatGPT-User",         # живой запрос пользователя ChatGPT
+    "Claude-SearchBot",     # индекс поиска Claude
+    "Claude-User",          # живой запрос пользователя Claude
+    "PerplexityBot",        # индекс Perplexity
+    "Perplexity-User",      # живой запрос пользователя Perplexity
+    "Googlebot",            # классический поиск Google
+    "YandexBot",            # классический поиск Яндекса
+    "Bingbot",              # поиск Bing, частично питает ChatGPT
+    "DuckDuckBot",
+    "Applebot",             # Siri и Spotlight
+    "Amazonbot",            # Alexa и рекомендации
+]
+
+# Отказ от обучения. Решение обратимо в одну сторону: закрыть и открыть позже —
+# легко, открыть и передумать — нельзя, данные уже в чекпойнте.
+AI_TRAINING_CRAWLERS = [
+    "GPTBot",               # обучение OpenAI
+    "Google-Extended",      # обучение Gemini / Vertex
+    "ClaudeBot",            # обучение Anthropic
+    "anthropic-ai",         # устаревший краулер Anthropic
+    "Applebot-Extended",    # обучение Apple Intelligence
+    "meta-externalagent",   # обучение Meta / Llama
+    "CCBot",                # Common Crawl — донор обучающих корпусов
+    "Bytespider",           # обучение ByteDance
 ]
 
 
@@ -90,6 +114,82 @@ def render_standards(stds) -> str:
     return f'<h2>Соответствие нормативам</h2><ul class="stds">{items}</ul>'
 
 
+def _ru_num(v):
+    """0.015625 -> '0,015625'. Русский текст, русский разделитель дробной части.
+
+    Скептику-заземлителю это безразлично: он нормализует запятую в точку перед
+    сверкой числа с записью товара.
+    """
+    if isinstance(v, float):
+        return ("%g" % v).replace(".", ",")
+    return v
+
+
+# Человеческие метки для числовых ключей units. Ключ -> (метка, единица).
+# Без метки значение на страницу не выводится — это осознанный фильтр, а не пробел:
+# добавляешь новый ключ в data/products.json — добавь строку сюда.
+_UNIT_LABELS = {
+    "kg_per_pallet":                  ("масса поддона", "кг"),
+    "pallet_weight_kg":               ("масса поддона брутто", "кг"),
+    "block_volume_m3":                ("объём блока", "м³"),
+    "block_gross_volume_m3":          ("объём блока с учётом шва", "м³"),
+    "pieces_per_m3":                  ("блоков в 1 м³", "шт"),
+    "m3_per_m2_wall":                 ("на 1 м² стены", "м³"),
+    "glue_kg_per_m3_practical":       ("расход клея на 1 м³ кладки", "кг"),
+    "pieces_per_running_meter":       ("штук на погонный метр", ""),
+    "concrete_l_per_piece":           ("бетона на одну штуку", "л"),
+    "concrete_m3_per_running_meter":  ("бетона на погонный метр", "м³"),
+    "consumption_kg_per_m2_per_mm":   ("расход на 1 м² при слое 1 мм", "кг"),
+    "consumption_g_per_m2_per_layer": ("расход на 1 м² за слой", "г"),
+    "consumption_kg_per_m3_concrete_m300": ("расход на 1 м³ бетона М300", "кг"),
+    "coverage_m2_per_bag_at_10mm":    ("мешком при слое 10 мм", "м²"),
+    "coverage_m2_per_bag_at_5mm":     ("мешком при слое 5 мм", "м²"),
+    "coverage_m2_mm_per_bag":         ("укрывистость мешка", "м²·мм"),
+    "water_l_per_bag":                ("воды на мешок", "л"),
+    "mortar_yield_l_per_bag":         ("выход раствора из мешка", "л"),
+    "density_kg_per_l":               ("плотность", "кг/л"),
+    "cured_density_kg_m3":            ("плотность после отверждения", "кг/м³"),
+    "net_weight_g":                   ("масса нетто", "г"),
+    "piece_weight_kg":                ("масса штуки", "кг"),
+    "pack_weight_kg":                 ("масса упаковки", "кг"),
+    "kg_per_box":                     ("масса коробки", "кг"),
+    "l_per_pallet":                   ("на поддоне", "л"),
+    "boxes_per_pallet":               ("коробок на поддоне", "шт"),
+    "pieces_per_pack":                ("штук в упаковке", ""),
+    "pieces_per_box":                 ("штук в коробке", ""),
+    "cans_per_box":                   ("баллонов в коробке", "шт"),
+    "cans_per_pallet":                ("баллонов на поддоне", "шт"),
+    "per_pallet_cans":                ("баллонов на поддоне", "шт"),
+    "per_can_kg":                     ("масса баллона", "кг"),
+    "per_can_l":                      ("объём баллона", "л"),
+    "can_volume_ml":                  ("объём баллона", "мл"),
+    "area_m2_per_can_1_layer":        ("одним баллоном в 1 слой", "м²"),
+    "area_m2_per_can_2_layers":       ("одним баллоном в 2 слоя", "м²"),
+    "seam_m_per_can_30x30mm":         ("шва одним баллоном (30×30 мм)", "м"),
+    "windows_per_can":                ("окон одним баллоном", "шт"),
+    "working_width_mm":               ("рабочая ширина", "мм"),
+    "accuracy_mm_per_m":              ("точность", "мм/м"),
+}
+
+
+def clip(text: str, limit: int = 160) -> str:
+    """Обрезать под meta description, не разрывая слово.
+
+    Раньше было просто [:160], и описание обрывалось посередине слова:
+    «...масса при отпускной влажности около». Режем по границе предложения,
+    если она попадает в разумный хвост, иначе по границе слова с многоточием.
+    """
+    text = (text or "").strip()
+    if len(text) <= limit:
+        return text
+    head = text[:limit]
+    cut = max(head.rfind(". "), head.rfind("! "), head.rfind("? "))
+    if cut >= limit // 2:                      # предложение кончилось не слишком рано
+        return head[:cut + 1].strip()
+    cut = head.rfind(" ")
+    return (head[:cut] if cut > 0 else head).rstrip(" ,;:—-") + "…"
+
+
 def render_units(units: dict) -> str:
     if not units:
         return ""
@@ -112,13 +212,14 @@ def render_units(units: dict) -> str:
         lines.append(f"рекомендуемое число слоёв — {esc(u['layers'])}")
     if u.get("yield_liters"):
         lines.append(f"выход пены — до {esc(u['yield_liters'])} л")
-    # any other numeric leftovers
-    known = {"base", "pack", "piece", "per_pallet_pieces", "per_pallet_m3",
-             "pieces_per_m2_at_250", "per_bag_kg", "consumption",
-             "bags_per_pallet", "coverage_m2_per_l", "layers", "yield_liters"}
+    # Остальные ключи units — машинные. Раньше они вываливались на страницу
+    # сырыми, вида "block_volume_m3: 0.015625" — мусор для покупателя и шум для
+    # движка. Но числа-то настоящие, поэтому не прячем, а называем по-человечески.
+    # Ключ без метки на страницу не попадает: добавил ключ — добавь сюда метку.
     for k, v in u.items():
-        if k not in known and isinstance(v, (int, float, str)) and v != "":
-            lines.append(f"{esc(k)}: {esc(v)}")
+        if k in _UNIT_LABELS and v not in (None, ""):
+            label, unit = _UNIT_LABELS[k]
+            lines.append(f"{label} — {esc(_ru_num(v))} {unit}".rstrip())
     if not lines:
         return ""
     return ('<h2>Единицы и расход</h2><ul class="units">'
@@ -161,7 +262,7 @@ def render_product(rec: dict, cat: dict) -> str:
         f'{render_faq(rec.get("faq", []))}'
     )
     return page(rec.get("title", rec["name"]), rec.get("h1", rec["name"]),
-                path, body, rec.get("rich_intro", "")[:160])
+                path, body, clip(rec.get("rich_intro", "")))
 
 
 def render_category(cat: dict, recs: list) -> str:
@@ -242,14 +343,30 @@ def render_calc() -> str:
 
 
 def robots_txt() -> str:
-    groups = "\n\n".join(
-        f"User-agent: {ua}\nAllow: /" for ua in AI_CRAWLERS)
-    return (f"# Строевик — стенд открыт для проверенных краулеров генеративного поиска.\n"
-            f"# Внимание: закрытие OAI-SearchBot = выпадение из поиска ChatGPT\n"
-            f"# (закрытие GPTBot — лишь отказ от обучения).\n\n"
-            f"{groups}\n\n"
-            f"User-agent: *\nAllow: /\n\n"
-            f"Sitemap: {BASE_URL}/sitemap.xml\n")
+    allow = "\n\n".join(f"User-agent: {ua}\nAllow: /" for ua in AI_SEARCH_CRAWLERS)
+    deny = "\n\n".join(f"User-agent: {ua}\nDisallow: /" for ua in AI_TRAINING_CRAWLERS)
+    return (
+        "# Строевик — политика доступа краулеров.\n"
+        "#\n"
+        "# Открыты ПОИСКОВЫЕ краулеры: они приносят цитирования в ответах\n"
+        "# ассистентов и живых покупателей. Закрыты ОБУЧАЮЩИЕ: отказ от попадания\n"
+        "# в обучающую выборку не стоит ни одного посетителя.\n"
+        "#\n"
+        "# Это разные боты, и их постоянно путают:\n"
+        "#   OAI-SearchBot — поиск ChatGPT   | GPTBot — обучение OpenAI\n"
+        "#   Claude-SearchBot — поиск Claude | ClaudeBot — обучение Anthropic\n"
+        "# Закрытие OAI-SearchBot = выпадение из выдачи ChatGPT.\n"
+        "# Закрытие GPTBot = лишь отказ от обучения.\n"
+        "#\n"
+        "# robots.txt — протокол вежливости, а не защита: парсеры цен его не читают.\n"
+        "# Защита от подделок живёт на границе (проверка IP), см. deploy/angie/waf-maps.conf\n"
+        "\n"
+        "# --- поисковые: разрешены ---\n\n"
+        f"{allow}\n\n"
+        "# --- обучающие: запрещены ---\n\n"
+        f"{deny}\n\n"
+        "User-agent: *\nAllow: /\n\n"
+        f"Sitemap: {BASE_URL}/sitemap.xml\n")
 
 
 def sitemap_xml(urls: list) -> str:

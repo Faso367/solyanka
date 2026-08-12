@@ -3,7 +3,7 @@
 PY ?= /usr/bin/python3
 export PYTHONPATH := $(CURDIR)
 
-.PHONY: help check test weights queryset probe probe-stub report site audit improve all clean
+.PHONY: help check test weights queryset probe probe-stub report site audit improve catalog all clean
 
 help:
 	@echo "make test      — прогнать все юнит-тесты (парсер, оценщик, улучшатель)"
@@ -15,7 +15,9 @@ help:
 	@echo "make report    — тепловая карта из последнего артефакта"
 	@echo "make site      — собрать статический сайт в site/dist"
 	@echo "make improve   — демо улучшателя: было/стало на карточке"
-	@echo "make all       — check + weights + queryset + probe + report + site"
+	@echo "make catalog   — пересобрать docs/CATALOG-v0.md (рабочий лист автора карточек)"
+	@echo "make all       — check + probe + site + audit + improve + catalog"
+	@echo "                 (weights и queryset — руками: меняют входные данные и хеш)"
 
 check:
 	@echo ">> компиляция"
@@ -25,8 +27,14 @@ check:
 test:
 	@$(PY) -m unittest discover -s tests -p 'test_*.py' -v
 
+# ../sources.xlsx — внутренняя выгрузка СД, она gitignored и есть не у всех.
+# Одна строка: make запускает каждую строку рецепта в ОТДЕЛЬНОМ shell, поэтому
+# ранний `exit 0` не остановил бы вторую строку.
 weights:
-	@$(PY) scripts/analyze_sources.py ../sources.xlsx data/weights.json
+	@test -f ../sources.xlsx && $(PY) scripts/analyze_sources.py ../sources.xlsx data/weights.json || echo "нет ../sources.xlsx — берём закоммиченный data/weights.json"
+
+catalog:
+	@$(PY) scripts/export_catalog.py
 
 queryset:
 	@$(PY) scripts/build_queryset.py
@@ -51,7 +59,12 @@ audit: site
 improve:
 	@$(PY) -m scripts.demo_improve
 
-all: check weights queryset probe site audit improve
+# weights и queryset НАМЕРЕННО не входят в all:
+#   weights требует ../sources.xlsx, которого нет на свежем клоне;
+#   queryset пересобирает data/queryset.json и меняет frozen_hash, а вместе с ним
+#   и каталог runs/<hash>/ — прогоны разных людей перестают быть сопоставимыми.
+# Оба запускаются руками и осознанно.
+all: check probe site audit improve catalog
 
 clean:
 	@rm -rf runs/*/ runs/*.html site/dist
