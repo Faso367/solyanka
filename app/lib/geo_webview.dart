@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'app_config.dart';
 import 'genkit_service.dart';
 import 'geo_analyzer.dart';
 import 'log_service.dart';
@@ -43,10 +44,13 @@ class _GeoWebViewState extends State<GeoWebView> {
 
   Future<void> _loadData() async {
     final prefs = await SharedPreferences.getInstance();
+    final key = await AppConfig.getApiKey();
+    final host = await AppConfig.getCustomHost();
+    final model = await AppConfig.getModelName();
     setState(() {
-      apiKey = prefs.getString('gemini_api_key');
-      customHost = prefs.getString('gemini_custom_host');
-      modelName = prefs.getString('gemini_model_name') ?? 'gemini-1.5-flash';
+      apiKey = key;
+      customHost = host;
+      modelName = model;
       final String? bookmarksJson = prefs.getString('geo_bookmarks');
       if (bookmarksJson != null) {
         final List<dynamic> decoded = jsonDecode(bookmarksJson);
@@ -61,10 +65,7 @@ class _GeoWebViewState extends State<GeoWebView> {
   }
 
   Future<void> _saveSettings(String key, String host, String model) async {
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setString('gemini_api_key', key);
-    await prefs.setString('gemini_custom_host', host);
-    await prefs.setString('gemini_model_name', model);
+    await AppConfig.saveSettings(key, host, model);
     setState(() {
       apiKey = key;
       customHost = host;
@@ -177,11 +178,12 @@ class _GeoWebViewState extends State<GeoWebView> {
         }
 
         final GeoAuditReport report;
-        if (apiKey != null && apiKey!.isNotEmpty) {
+        final effectiveApiKey = apiKey ?? await AppConfig.getApiKey();
+        if (effectiveApiKey != null && effectiveApiKey.isNotEmpty) {
           final service = GenkitAuditService(
-            apiKey!,
-            customHost: customHost,
-            modelName: modelName,
+            effectiveApiKey,
+            customHost: customHost ?? await AppConfig.getCustomHost(),
+            modelName: modelName ?? await AppConfig.getModelName(),
           );
           report = await service.performAiAudit(pageData);
         } else {

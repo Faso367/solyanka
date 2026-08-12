@@ -80,7 +80,7 @@ $pageContent
       );
 
       final resultText = response.text;
-      if (resultText == null || resultText.isEmpty) {
+      if (resultText.isEmpty) {
         return GeoAuditReport(
           geo: AuditResult.empty(),
           seo: AuditResult.empty(),

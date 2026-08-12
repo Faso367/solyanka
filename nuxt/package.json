@@ -1,0 +1,26 @@
+{
+  "name": "stroevik-nuxt",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "nuxt build",
+    "dev": "nuxt dev",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare"
+  },
+  "dependencies": {
+    "nuxt": "^3.12.4",
+    "vue": "^3.4.31",
+    "vue-router": "^4.4.0",
+    "@genkit-ai/ai": "^0.5.5",
+    "@genkit-ai/core": "^0.5.5",
+    "@genkit-ai/flow": "^0.5.5",
+    "@genkit-ai/googleai": "^0.5.5",
+    "lucide-vue-next": "^0.427.0"
+  },
+  "devDependencies": {
+    "@nuxtjs/tailwindcss": "^6.12.1",
+    "typescript": "^5.5.3"
+  }
+}
