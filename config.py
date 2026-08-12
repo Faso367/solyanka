@@ -28,7 +28,10 @@ def _load_dotenv(path: str) -> None:
             os.environ.setdefault(k.strip(), v.strip().strip('"').strip("'"))
 
 
+# Load stroevik/.env first, then fall back to the repo-parent .env (the operator
+# keeps YANDEX_API_KEY / YANDEX_FOLDER_ID in hakaton/.env, one level up).
 _load_dotenv(os.path.join(_ROOT, ".env"))
+_load_dotenv(os.path.join(os.path.dirname(_ROOT), ".env"))
 
 
 def env_str(name: str, default: str = "") -> str:

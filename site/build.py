@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Static site generator for «Строевик» — the GEO test stand.
+"""Static site generator for «Стройзавод» — the GEO test stand.
 
 Emits flat HTML (no client rendering — no major AI crawler executes JS), one <h1>
 per page, canonical everywhere, a real robots.txt and sitemap.xml. Deliberately
@@ -26,7 +26,7 @@ _DIST = os.path.join(_HERE, "dist")
 _DATA = os.path.join(_ROOT, "data")
 
 BASE_URL = os.environ.get("STROEVIK_BASE_URL", "https://stroyzavod.com").rstrip("/")
-SITE_NAME = "Строевик"
+SITE_NAME = "Стройзавод"
 
 # Краулеры разделены по назначению, а не по вендору. С конца 2024 каждый движок
 # развёл обход на два бота, и это разные решения с разной ценой:
@@ -83,7 +83,7 @@ def page(title, h1, canonical_path, body, description="") -> str:
 </head>
 <body>
 <header class="site">
-  <a class="brand" href="/">Строевик</a>
+  <a class="brand" href="/">Стройзавод</a>
   <span class="tagline">строительные материалы · демо-стенд GEO</span>
 </header>
 <main>
@@ -91,7 +91,7 @@ def page(title, h1, canonical_path, body, description="") -> str:
 {body}
 </main>
 <footer class="site">
-  <p>«Строевик» — демонстрационный стенд измерителя AI-видимости для хакатона
+  <p>«Стройзавод» — демонстрационный стенд измерителя AI-видимости для хакатона
   Строительного двора. Карточки носят учебный характер.</p>
 </footer>
 </body>
@@ -276,7 +276,7 @@ def render_category(cat: dict, recs: list) -> str:
     body = (f'<p class="crumb"><a href="/">Каталог</a></p>'
             f'<p class="intro">{esc(cat["blurb"])}</p>{calc}'
             f'<ul class="cards">{cards}</ul>')
-    return page(f'{cat["name"]} — купить в Тюмени | Строевик',
+    return page(f'{cat["name"]} — купить в Тюмени | Стройзавод',
                 cat["name"], f'/{cat["key"]}/', body, cat["blurb"])
 
 
@@ -291,7 +291,7 @@ def render_index(cats: list, counts: dict) -> str:
             'видимости стройматериалов в ответах генеративного поиска. '
             'Каждая карточка — с характеристиками, нормативами и пересчётом единиц.</p>'
             f'<ul class="tiles">{tiles}</ul>')
-    return page("Строевик — строительные материалы в Тюмени",
+    return page("Стройзавод — строительные материалы в Тюмени",
                 "Каталог строительных материалов", "/", body,
                 "Газобетон, цемент, краски, пена, инструмент — с характеристиками и расчётом расхода.")
 
@@ -337,7 +337,7 @@ calc();
 
 
 def render_calc() -> str:
-    return page("Калькулятор газоблока — сколько блоков нужно на дом | Строевик",
+    return page("Калькулятор газоблока — сколько блоков нужно на дом | Стройзавод",
                 "Калькулятор газоблока", "/calc/", CALC_HTML,
                 "Расчёт количества газобетонных блоков на дом: периметр, высота, толщина.")
 
@@ -346,7 +346,7 @@ def robots_txt() -> str:
     allow = "\n\n".join(f"User-agent: {ua}\nAllow: /" for ua in AI_SEARCH_CRAWLERS)
     deny = "\n\n".join(f"User-agent: {ua}\nDisallow: /" for ua in AI_TRAINING_CRAWLERS)
     return (
-        "# Строевик — политика доступа краулеров.\n"
+        "# Стройзавод — политика доступа краулеров.\n"
         "#\n"
         "# Открыты ПОИСКОВЫЕ краулеры: они приносят цитирования в ответах\n"
         "# ассистентов и живых покупателей. Закрыты ОБУЧАЮЩИЕ: отказ от попадания\n"

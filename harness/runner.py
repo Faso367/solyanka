@@ -23,8 +23,9 @@ _ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 _FIXTURES = os.path.join(_ROOT, "data", "fixtures", "observed.json")
 _QUERYSET = os.path.join(_ROOT, "data", "queryset.json")
 
-TRACK_KEYS = ["sdvor", "lemana", "petrovich", "porevit", "uralblok",
-              "stroysnab72", "junker", "znak_ravenstva"]
+# Track EVERY entity in the registry, not a hardcoded subset — otherwise the
+# competitors named for the pitch silently drop out of the artifact.
+TRACK_KEYS = [e.key for e in entities.all_entities()]
 
 
 def _now_stamp() -> str:
