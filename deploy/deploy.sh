@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
 # Развёртывание «Строевика» на VPS с Angie.
 # Использование:
-#   SSH_USER=root SSH_HOST=111.88.146.39 DOMAIN=stroevik.ru ./deploy.sh
+#   SSH_USER=root SSH_HOST=111.88.146.39 DOMAIN=stroyzavod.com ./deploy.sh
 # Ключ по умолчанию ~/.ssh/stroevik_vps (переопределяется SSH_KEY).
 set -euo pipefail
 
 SSH_USER="${SSH_USER:-root}"
 SSH_HOST="${SSH_HOST:-111.88.146.39}"
 SSH_KEY="${SSH_KEY:-$HOME/.ssh/stroevik_vps}"
-DOMAIN="${DOMAIN:-stroevik.ru}"
+DOMAIN="${DOMAIN:-stroyzavod.com}"
 ECHELON="${ECHELON:-allowlist}"          # allowlist | default
 HERE="$(cd "$(dirname "$0")/.." && pwd)"
 

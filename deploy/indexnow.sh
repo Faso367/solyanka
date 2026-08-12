@@ -3,7 +3,7 @@
 # первого деплоя — переобход push-driven и даёт фору по индексации к моменту,
 # когда мы включим allowlist-эшелон.
 set -euo pipefail
-DOMAIN="${DOMAIN:-stroevik.ru}"
+DOMAIN="${DOMAIN:-stroyzavod.com}"
 KEY="${INDEXNOW_KEY:-}"              # 32+ hex; файл https://$DOMAIN/$KEY.txt = $KEY
 
 if [ -z "$KEY" ]; then

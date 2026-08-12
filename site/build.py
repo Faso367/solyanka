@@ -25,7 +25,7 @@ _ROOT = os.path.dirname(_HERE)
 _DIST = os.path.join(_HERE, "dist")
 _DATA = os.path.join(_ROOT, "data")
 
-BASE_URL = os.environ.get("STROEVIK_BASE_URL", "https://stroevik.ru").rstrip("/")
+BASE_URL = os.environ.get("STROEVIK_BASE_URL", "https://stroyzavod.com").rstrip("/")
 SITE_NAME = "Строевик"
 
 AI_CRAWLERS = [
@@ -300,6 +300,14 @@ def main() -> None:
 
     write(os.path.join(_DIST, "robots.txt"), robots_txt())
     write(os.path.join(_DIST, "sitemap.xml"), sitemap_xml(urls))
+
+    # IndexNow key file (public by design): served at /<key>.txt == the key.
+    key = os.environ.get("INDEXNOW_KEY", "")
+    key_file = os.path.join(os.path.dirname(_HERE), "deploy", "indexnow.key")
+    if not key and os.path.exists(key_file):
+        key = open(key_file, encoding="utf-8").read().strip()
+    if key:
+        write(os.path.join(_DIST, f"{key}.txt"), key)
 
     # static assets
     src_static = os.path.join(_HERE, "static")
